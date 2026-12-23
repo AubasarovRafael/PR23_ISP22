@@ -14,6 +14,7 @@ namespace NotesApp
                 Console.WriteLine("\n=== ЗАМЕТКИ ===");
                 Console.WriteLine("1. Добавить заметку");
                 Console.WriteLine("2. Показать все заметки");
+                Console.WriteLine("4. Поиск по заметкам");
                 Console.WriteLine("0. Выход");
                 Console.Write("Выберите действие: ");
                 string choice = Console.ReadLine();
@@ -22,6 +23,8 @@ namespace NotesApp
                     AddNote();
                 else if (choice == "2")
                     ViewNotes();
+                else if (choice == "4")
+                    SearchNotes();
                 else if (choice == "0")
                     break;
             }
@@ -47,6 +50,24 @@ namespace NotesApp
             {
                 Console.WriteLine($"{i + 1}. {notes[i]}");
             }
+        }
+
+        static void SearchNotes()
+        {
+            Console.Write("Введите слово для поиска: ");
+            string query = Console.ReadLine();
+            Console.WriteLine("\n--- Результаты поиска ---");
+            bool found = false;
+            foreach (var note in notes)
+            {
+                if (note.Contains(query, StringComparison.OrdinalIgnoreCase))
+                {
+                    Console.WriteLine($"- {note}");
+                    found = true;
+                }
+            }
+            if (!found)
+                Console.WriteLine("Совпадений не найдено.");
         }
     }
 }
