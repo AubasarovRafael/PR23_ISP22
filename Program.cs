@@ -90,4 +90,3 @@ namespace NotesApp
         }
     }
 }
-ОШИБКА СБОРКИ git pull origin main!
